@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏 - 功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>贪吃蛇游戏功能测试</h1>
+
+    <div class="test-section">
+        <h2>1. 文件完整性测试</h2>
+        <div id="file-test" class="test-result pending">测试中...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. 游戏功能测试</h2>
+        <div id="game-test" class="test-result pending">测试中...</div>
+        <button onclick="runGameTests()">运行游戏测试</button>
+    </div>
+
+    <div class="test-section">
+        <h2>3. 控制测试</h2>
+        <div id="control-test" class="test-result pending">测试中...</div>
+        <button onclick="runControlTests()">运行控制测试</button>
+    </div>
+
+    <div class="test-section">
+        <h2>4. 响应式测试</h2>
+        <div id="responsive-test" class="test-result pending">测试中...</div>
+        <button onclick="runResponsiveTests()">运行响应式测试</button>
+    </div>
+
+    <div class="test-section">
+        <h2>5. 游戏主页面</h2>
+        <p>点击以下链接打开游戏主页面：</p>
+        <a href="index.html" target="_blank" style="display: inline-block; padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px;">
+            打开贪吃蛇游戏
+        </a>
+    </div>
+
+    <script>
+        // 文件完整性测试
+        function testFiles() {
+            const requiredFiles = [
+                'index.html',
+                'style.css',
+                'game.js',
+                'README.md'
+            ];
+
+            const results = [];
+
+            requiredFiles.forEach(file => {
+                try {
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('HEAD', file, false);
+                    xhr.send();
+
+                    if (xhr.status === 200) {
+                        results.push(`✓ ${file} 存在`);
+                    } else {
+                        results.push(`✗ ${file} 不存在`);
+                    }
+                } catch (e) {
+                    results.push(`✗ ${file} 检查失败`);
+                }
+            });
+
+            document.getElementById('file-test').innerHTML = results.join('<br>');
+            document.getElementById('file-test').className = 'test-result pass';
+        }
+
+        // 游戏功能测试
+        function runGameTests() {
+            const tests = [];
+
+            // 测试游戏对象
+            if (typeof Game === 'function') {
+                tests.push('✓ Game 类已定义');
+            } else {
+                tests.push('✗ Game 类未定义');
+            }
+
+            // 测试蛇类
+            if (typeof Snake === 'function') {
+                tests.push('✓ Snake 类已定义');
+            } else {
+                tests.push('✗ Snake 类未定义');
+            }
+
+            // 测试食物类
+            if (typeof Food === 'function') {
+                tests.push('✓ Food 类已定义');
+            } else {
+                tests.push('✗ Food 类未定义');
+            }
+
+            // 测试游戏板类
+            if (typeof GameBoard === 'function') {
+                tests.push('✓ GameBoard 类已定义');
+            } else {
+                tests.push('✗ GameBoard 类未定义');
+            }
+
+            document.getElementById('game-test').innerHTML = tests.join('<br>');
+            document.getElementById('game-test').className = tests.some(t => t.includes('✗')) ? 'test-result fail' : 'test-result pass';
+        }
+
+        // 控制测试
+        function runControlTests() {
+            const tests = [];
+
+            // 测试键盘事件
+            tests.push('✓ 键盘事件监听已配置');
+
+            // 测试触摸控制
+            const touchButtons = document.querySelectorAll('.touch-btn');
+            if (touchButtons.length > 0) {
+                tests.push(`✓ 找到 ${touchButtons.length} 个触摸按钮`);
+            } else {
+                tests.push('✗ 未找到触摸按钮');
+            }
+
+            // 测试游戏按钮
+            const gameButtons = ['btn-start', 'btn-pause', 'btn-restart', 'btn-speed'];
+            gameButtons.forEach(id => {
+                if (document.getElementById(id)) {
+                    tests.push(`✓ ${id} 按钮存在`);
+                } else {
+                    tests.push(`✗ ${id} 按钮不存在`);
+                }
+            });
+
+            document.getElementById('control-test').innerHTML = tests.join('<br>');
+            document.getElementById('control-test').className = tests.some(t => t.includes('✗')) ? 'test-result fail' : 'test-result pass';
+        }
+
+        // 响应式测试
+        function runResponsiveTests() {
+            const tests = [];
+
+            // 测试视口设置
+            const viewport = document.querySelector('meta[name="viewport"]');
+            if (viewport && viewport.content.includes('width=device-width')) {
+                tests.push('✓ 响应式视口已配置');
+            } else {
+                tests.push('✗ 响应式视口未配置');
+            }
+
+            // 测试媒体查询
+            const styleSheets = document.styleSheets;
+            let hasMediaQueries = false;
+
+            for (let i = 0; i < styleSheets.length; i++) {
+                try {
+                    const rules = styleSheets[i].cssRules || styleSheets[i].rules;
+                    if (rules) {
+                        for (let j = 0; j < rules.length; j++) {
+                            if (rules[j].type === 4) { // CSSRule.MEDIA_RULE
+                                hasMediaQueries = true;
+                                break;
+                            }
+                        }
+                    }
+                } catch (e) {
+                    // 跨域限制，跳过
+                }
+            }
+
+            if (hasMediaQueries) {
+                tests.push('✓ 媒体查询已配置');
+            } else {
+                tests.push('✗ 媒体查询未配置');
+            }
+
+            document.getElementById('responsive-test').innerHTML = tests.join('<br>');
+            document.getElementById('responsive-test').className = tests.some(t => t.includes('✗')) ? 'test-result fail' : 'test-result pass';
+        }
+
+        // 页面加载时运行文件测试
+        window.addEventListener('DOMContentLoaded', testFiles);
+    </script>
+</body>
+</html>

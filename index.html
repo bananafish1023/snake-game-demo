@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇小游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-apple-alt"></i> 水果贪吃蛇</h1>
+            <p class="subtitle">收集美味水果，挑战最高分数！</p>
+        </header>
+
+        <main class="game-container">
+            <div class="game-wrapper">
+                <div class="game-header">
+                    <div class="game-info">
+                        <div class="info-row">
+                            <div class="info-item">
+                                <i class="fas fa-star"></i>
+                                <span class="label">分数:</span>
+                                <span id="score" class="value">0</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span class="label">最高:</span>
+                                <span id="high-score" class="value">0</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-snake"></i>
+                                <span class="label">长度:</span>
+                                <span id="length" class="value">3</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span class="label">速度:</span>
+                                <span id="speed" class="value">正常</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-trophy"></i>
+                                <span class="label">等级:</span>
+                                <span id="level" class="value">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-area">
+                    <canvas id="game-canvas" width="800" height="600"></canvas>
+                    <div id="game-overlay" class="game-overlay">
+                        <div class="overlay-content">
+                            <h2 id="overlay-title">贪吃蛇游戏</h2>
+                            <p id="overlay-message">点击开始按钮开始游戏</p>
+                            <div class="overlay-controls">
+                                <button id="start-btn" class="btn btn-primary">
+                                    <i class="fas fa-play"></i> 开始游戏
+                                </button>
+                                <button id="pause-btn" class="btn btn-secondary" style="display: none;">
+                                    <i class="fas fa-pause"></i> 暂停游戏
+                                </button>
+                                <button id="restart-btn" class="btn btn-warning">
+                                    <i class="fas fa-redo"></i> 重新开始
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <div class="control-buttons">
+                        <button id="btn-start" class="btn btn-success">
+                            <i class="fas fa-play"></i> 开始
+                        </button>
+                        <button id="btn-pause" class="btn btn-warning">
+                            <i class="fas fa-pause"></i> 暂停
+                        </button>
+                        <button id="btn-restart" class="btn btn-danger">
+                            <i class="fas fa-redo"></i> 重新开始
+                        </button>
+                        <button id="btn-speed" class="btn btn-info">
+                            <i class="fas fa-bolt"></i> 切换速度
+                        </button>
+                        <button id="btn-sound" class="btn btn-secondary">
+                            <i class="fas fa-volume-up"></i> 音效开关
+                        </button>
+                        <button id="btn-skin" class="btn btn-primary">
+                            <i class="fas fa-palette"></i> 皮肤库
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>水果贪吃蛇 &copy; 2026 | 使用 HTML5 Canvas + JavaScript 构建</p>
+            <p class="hint">提示：吃到不同水果获得不同分数，西瓜双倍分，柠檬减速，樱桃加速</p>
+        </footer>
+    </div>
+
+    <!-- 皮肤库模态窗口 -->
+    <div id="skin-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-palette"></i> 皮肤库</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="skin-grid" id="skin-grid">
+                    <!-- 皮肤将通过JavaScript动态生成 -->
+                </div>
+                <div class="skin-info">
+                    <p><i class="fas fa-info-circle"></i> 提示：达到200分后解锁皮肤库，更高等级可解锁更多皮肤</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
